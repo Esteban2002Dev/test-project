@@ -12,12 +12,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pargo.test_project.entity.Product;
+import com.pargo.test_project.entity.ProductStatus;
 import com.pargo.test_project.service.ProductService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -80,7 +83,7 @@ public class ProductController {
         return product.isPresent() ? ResponseEntity.ok(product.get()) : ResponseEntity.notFound().build();
     }
     
-    @PutMapping("update/{productId}")
+    @PutMapping("/update/{productId}")
     public ResponseEntity<?> updateProduct(
         @PathVariable Long productId,
         @RequestBody Product product
@@ -101,4 +104,27 @@ public class ProductController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         }
     }
+
+    @PutMapping("/status/{productId}")
+    public ResponseEntity<?> updateProductStatus(
+        @PathVariable Long productId,
+        @RequestBody ProductStatus status
+    ) {
+        try {
+            Product product = productService.updateProductStatus(productId, status);
+            return ResponseEntity.ok(product);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+        }
+    }
+
+    @GetMapping("/search/status/{productStatus}")
+    public ResponseEntity<List<Product>> getByStatus(
+        @PathVariable ProductStatus productStatus
+    ) {
+        List<Product> products = productService.getProductsByStatus(productStatus);
+        return ResponseEntity.ok(products);
+    }
+    
 }
