@@ -6,8 +6,10 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.pargo.test_project.entity.Category;
 import com.pargo.test_project.entity.Product;
 import com.pargo.test_project.entity.ProductStatus;
+import com.pargo.test_project.repository.CategoryRepository;
 import com.pargo.test_project.repository.ProductRepository;
 import com.pargo.test_project.service.ProductService;
 
@@ -19,8 +21,16 @@ public class ProductServiceImpl implements ProductService {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private CategoryRepository categoryRepository;
+
     @Override
-    public Product createProduct(Product product) {
+    public Product createProduct(Long categoryId, Product product) {
+        // Verificar si la categoría existe
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new RuntimeException("Category not found with id: " + categoryId));
+        product.setCategory(category);
+        
         return productRepository.save(product);
     }
 
