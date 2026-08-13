@@ -13,7 +13,7 @@ import com.pargo.test_project.entity.Category;
  */
 public interface CategoryRepository extends JpaRepository<Category, Long> {
     
-    Optional<Category> findByCategory(String categoryName);
+    Optional<Category> findByName(String name);
 
-    Boolean existByCategoryName(String categoryName);
+    Boolean existsByName(String name);
 }

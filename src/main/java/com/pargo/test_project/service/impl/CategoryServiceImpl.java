@@ -26,7 +26,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @SneakyThrows
     public Category createCategory(Category category) {
-        if (categoryRepository.existByCategoryName(category.getName())) {
+        if (categoryRepository.existsByName(category.getName())) {
             throw new BadRequestException("This category already exists!");
         }
         Category newCategory = categoryRepository.save(category);
