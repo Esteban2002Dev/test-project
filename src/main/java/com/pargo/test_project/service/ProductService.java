@@ -8,7 +8,7 @@ import com.pargo.test_project.entity.ProductStatus;
 
 public interface ProductService {
     
-    Product createProduct(Product product);
+    Product createProduct(Long categoryId, Product product);
 
     List<Product> getAllProducts();
 
